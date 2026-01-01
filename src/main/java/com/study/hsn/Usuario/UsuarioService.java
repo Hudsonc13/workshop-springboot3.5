@@ -3,10 +3,12 @@ package com.study.hsn.Usuario;
 
 import com.study.hsn.Exceptions.DatabaseException;
 import com.study.hsn.Exceptions.ResourceNotFoundException;
+import com.study.hsn.auth.request.RegisterRequest;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.dao.InvalidDataAccessResourceUsageException;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -19,17 +21,26 @@ public class UsuarioService {
 
     private final UsuarioDB db;
     private final UsuarioMapper mapper;
+    private final PasswordEncoder passwordEncoder;
 
-    public UsuarioService(UsuarioDB db, UsuarioMapper mapper) {
+    public UsuarioService(UsuarioDB db, UsuarioMapper mapper, PasswordEncoder passwordEncoder) {
         this.db = db;
         this.mapper = mapper;
+        this.passwordEncoder = passwordEncoder;
     }
 
-    public UsuarioDTO creatAccount(UsuarioDTO dto){
-        Usuario user = mapper.map(dto);
+    public UsuarioDTO creatAccount(RegisterRequest request){
+
+        Usuario user = new Usuario();
+        user.setSenha(passwordEncoder.encode(request.senha()));
+        user.setEmail(request.email());
+        user.setNome(request.nome());
+
         db.save(user);
+
         return mapper.map(user);
     }
+
 
     public List<UsuarioDTO> listUsers(){
 

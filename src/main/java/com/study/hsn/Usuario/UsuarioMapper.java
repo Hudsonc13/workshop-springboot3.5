@@ -6,8 +6,10 @@ import org.springframework.stereotype.Component;
 @Component
 public class UsuarioMapper {
 
+
+
     public Usuario map(UsuarioDTO dto){
-        Usuario user = new Usuario(null, "Maria Brown", "maria@gmail.com", "988888888", "123456");
+        Usuario user = new Usuario();
 
         user.setId(dto.getId());
         user.setNome(dto.getNome());
